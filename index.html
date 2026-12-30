@@ -19,6 +19,7 @@
   --c제하:#34d399;--l제하:#ecfdf5;
   --c가율:#fb923c;--l가율:#fff7ed;
   --c가은:#a78bfa;--l가은:#f5f3ff;
+  --c공통:#2d2520;--l공통:#e6e0d6;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
@@ -35,9 +36,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .tab-btn{flex:1;padding:10px 2px;border:none;background:transparent;font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;}
 .tab-btn.on{color:var(--c영대);border-bottom-color:var(--c영대);}
 .family-filter-wrap{background:var(--card);padding:7px 12px 6px;border-bottom:1px solid var(--border);}
-.family-filter{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;}
+.family-filter{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
 .family-filter::-webkit-scrollbar{display:none;}
-.f-btn{border:2px solid transparent;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all 0.2s;opacity:0.4;flex-shrink:0;}
+/* 버튼 7개가 한 줄에 들어가도록 남는 폭을 나눠 갖는다 (폭 360px 휴대폰 기준) */
+.f-btn{border:2px solid transparent;border-radius:8px;padding:4px 1px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all 0.2s;opacity:0.4;flex:1 1 0;min-width:0;text-align:center;letter-spacing:-0.5px;word-spacing:-1px;}
 .f-btn.all{border-color:#ccc;background:var(--bg);color:var(--muted);}
 .f-btn.all.on{opacity:1;background:var(--text);color:#fff;border-color:var(--text);}
 .f-btn[data-f="유영대"]{background:var(--l영대);color:var(--c영대);border-color:var(--c영대);}
@@ -45,6 +47,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .f-btn[data-f="유제하"]{background:var(--l제하);color:var(--c제하);border-color:var(--c제하);}
 .f-btn[data-f="유가율"]{background:var(--l가율);color:var(--c가율);border-color:var(--c가율);}
 .f-btn[data-f="유가은"]{background:var(--l가은);color:var(--c가은);border-color:var(--c가은);}
+.f-btn[data-f="공통"]{background:var(--l공통);color:var(--c공통);border-color:var(--c공통);}
 .f-btn[data-f].on,.f-btn.all.on{opacity:1;box-shadow:0 2px 6px rgba(0,0,0,0.12);}
 .f-btn.all:not(.on){opacity:0.4;}
 .main{padding:12px 14px;max-width:760px;margin:0 auto;}
@@ -97,9 +100,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .date-lbl{font-size:11px;font-weight:700;color:var(--muted);margin:12px 0 5px 2px;}
 /* 검색 */
 .search-area{display:flex;flex-direction:column;gap:10px;}
-.search-filter{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;}
+.search-filter{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;}
 .search-filter::-webkit-scrollbar{display:none;}
-.sf-btn{border:2px solid transparent;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all 0.2s;opacity:0.4;flex-shrink:0;}
+.sf-btn{border:2px solid transparent;border-radius:8px;padding:4px 1px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all 0.2s;opacity:0.4;flex:1 1 0;min-width:0;text-align:center;letter-spacing:-0.5px;word-spacing:-1px;}
 .sf-btn.all{border-color:#ccc;background:var(--bg);color:var(--muted);}
 .sf-btn.all.on{opacity:1;background:var(--text);color:#fff;border-color:var(--text);}
 .sf-btn[data-sf="유영대"]{background:var(--l영대);color:var(--c영대);border-color:var(--c영대);}
@@ -107,6 +110,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .sf-btn[data-sf="유제하"]{background:var(--l제하);color:var(--c제하);border-color:var(--c제하);}
 .sf-btn[data-sf="유가율"]{background:var(--l가율);color:var(--c가율);border-color:var(--c가율);}
 .sf-btn[data-sf="유가은"]{background:var(--l가은);color:var(--c가은);border-color:var(--c가은);}
+.sf-btn[data-sf="공통"]{background:var(--l공통);color:var(--c공통);border-color:var(--c공통);}
 .sf-btn[data-sf].on,.sf-btn.all.on{opacity:1;box-shadow:0 2px 6px rgba(0,0,0,0.12);}
 .sf-btn.all:not(.on){opacity:0.4;}
 .search-sort{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;}
@@ -179,15 +183,28 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .fi:focus,.ft:focus{border-color:var(--c영대);background:#fff;}
 .ft{resize:vertical;min-height:85px;}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.rep-row{display:flex;gap:6px;}
+.rep-btn{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--bg);color:var(--muted);white-space:nowrap;}
+.rep-btn.on{background:var(--text);color:#fff;border-color:var(--text);}
+/* 매년 버튼만 연보라. 꺼져 있을 때도 연하게 보라색이라 눈에 띈다 */
+#btnYearly{background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe;}
+#btnYearly.on{background:#ddd6fe;color:#5b21b6;border-color:#8b5cf6;}
+#btnYearly.on::before{content:'✓ ';}
+.rep-gap{width:1px;background:var(--border);flex-shrink:0;}
+.lunar-row{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;}
+.lunar-row select{flex:1;min-width:0;border:1.5px solid var(--border);border-radius:10px;padding:8px;font-size:13px;font-family:inherit;background:var(--bg);color:var(--text);}
+.rep-hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5;}
+.yr-tag{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:0 6px;}
 .time-hint{font-size:10px;color:var(--muted);margin-top:4px;}
-.who-sel{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.who-sel{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
 .who-sel::-webkit-scrollbar{display:none;}
-.who-btn{border:2px solid transparent;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all 0.2s;opacity:0.45;white-space:nowrap;flex-shrink:0;}
+.who-btn{border:2px solid transparent;border-radius:8px;padding:6px 1px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all 0.2s;opacity:0.45;white-space:nowrap;flex:1 1 0;min-width:0;text-align:center;letter-spacing:-0.5px;word-spacing:-1px;}
 .who-btn[data-w="유영대"]{background:var(--l영대);color:var(--c영대);border-color:var(--c영대);}
 .who-btn[data-w="이현희"]{background:var(--l현희);color:var(--c현희);border-color:var(--c현희);}
 .who-btn[data-w="유제하"]{background:var(--l제하);color:var(--c제하);border-color:var(--c제하);}
 .who-btn[data-w="유가율"]{background:var(--l가율);color:var(--c가율);border-color:var(--c가율);}
 .who-btn[data-w="유가은"]{background:var(--l가은);color:var(--c가은);border-color:var(--c가은);}
+.who-btn[data-w="공통"]{background:var(--l공통);color:var(--c공통);border-color:var(--c공통);}
 .who-btn.on{opacity:1;box-shadow:0 2px 6px rgba(0,0,0,0.15);}
 .btn-save{background:var(--c영대);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;margin-top:6px;}
 .btn-del{background:#fef2f2;color:#ef4444;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;margin-top:8px;}
@@ -237,7 +254,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <header class="app-header">
   <div class="header-row">
     <div class="app-title">🏠 가족 일정</div>
-    <span class="app-version">v5.6</span>
+    <span class="app-version">v5.8</span>
     <div class="header-actions">
       <button class="hdr-btn btn-refresh" onclick="location.reload()">🔄</button>
       <button class="hdr-btn btn-loc" onclick="window.open('https://family-tracker-yoo.web.app','_blank')">📍 위치</button>
@@ -256,6 +273,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <div class="family-filter-wrap" id="filterWrap">
   <div class="family-filter">
     <button class="f-btn all on" onclick="setFilter('all',this)">전체</button>
+    <button class="f-btn" data-f="공통" onclick="setFilter('공통',this)">공통</button>
     <button class="f-btn" data-f="유영대" onclick="setFilter('유영대',this)">👨 영대</button>
     <button class="f-btn" data-f="이현희" onclick="setFilter('이현희',this)">👩 현희</button>
     <button class="f-btn" data-f="유제하" onclick="setFilter('유제하',this)">🧑 제하</button>
@@ -301,6 +319,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="search-area">
       <div class="search-filter">
         <button class="sf-btn all on" onclick="setSFilter('all',this)">전체</button>
+        <button class="sf-btn" data-sf="공통" onclick="setSFilter('공통',this)">공통</button>
         <button class="sf-btn" data-sf="유영대" onclick="setSFilter('유영대',this)">👨 영대</button>
         <button class="sf-btn" data-sf="이현희" onclick="setSFilter('이현희',this)">👩 현희</button>
         <button class="sf-btn" data-sf="유제하" onclick="setSFilter('유제하',this)">🧑 제하</button>
@@ -381,6 +400,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="fg">
       <label class="fl">👥 구성원 * (복수 선택)</label>
       <div class="who-sel">
+        <button class="who-btn" data-w="공통" onclick="toggleWho(this)">공통</button>
         <button class="who-btn" data-w="유영대" onclick="toggleWho(this)">👨 영대</button>
         <button class="who-btn" data-w="이현희" onclick="toggleWho(this)">👩 현희</button>
         <button class="who-btn" data-w="유제하" onclick="toggleWho(this)">🧑 제하</button>
@@ -389,12 +409,27 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
       </div>
     </div>
     <div class="frow">
-      <div class="fg"><label class="fl">📅 날짜 *</label><input type="date" class="fi" id="f_date"></div>
+      <div class="fg"><label class="fl">📅 날짜 *</label><input type="date" class="fi" id="f_date" onchange="onSolarDateChange()"></div>
       <div class="fg">
         <label class="fl">⏰ 시간</label>
         <input type="text" class="fi" id="f_time" placeholder="예) 1430" maxlength="5" inputmode="numeric" pattern="[0-9:]*" oninput="formatTime(this)">
         <div class="time-hint">숫자만 입력 (1430→14:30)</div>
       </div>
+    </div>
+    <div class="fg">
+      <label class="fl">🔁 양력 · 음력 · 매년 (생일, 제사)</label>
+      <div class="rep-row">
+        <button class="rep-btn on" id="btnSolar" onclick="setCalType('solar')">양력</button>
+        <button class="rep-btn" id="btnLunar" onclick="setCalType('lunar')">음력</button>
+        <div class="rep-gap"></div>
+        <button class="rep-btn" id="btnYearly" onclick="toggleYearly()">매년</button>
+      </div>
+      <div class="lunar-row" id="lunarRow" style="display:none">
+        <span>음력</span>
+        <select id="f_lm" onchange="onLunarChange()"></select>
+        <select id="f_ld" onchange="onLunarChange()"></select>
+      </div>
+      <div class="rep-hint" id="repHint"></div>
     </div>
     <div class="fg"><label class="fl">📌 제목 *</label><input type="text" class="fi" id="f_title" placeholder="일정 제목"></div>
     <div class="fg"><label class="fl">📝 내용</label><textarea class="ft" id="f_body" placeholder="내용을 자유롭게 적어주세요..."></textarea></div>
@@ -427,8 +462,8 @@ import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, listAll, ge
 const FB={apiKey:"AIzaSyBk1bMw7zutUQXxCWs_fY8Jh5XAYd-M7Zs",authDomain:"family-calendar-yoo.firebaseapp.com",projectId:"family-calendar-yoo",storageBucket:"family-calendar-yoo.firebasestorage.app",messagingSenderId:"29463720385",appId:"1:29463720385:web:995328e6ee09e81daaff40"};
 const HOLIDAY_KEY="09b819905e0a70316749fb91c03a216633ad3e75196a6aa25e6a9f273d9116f8";
 const app=initializeApp(FB),db=getFirestore(app),storage=getStorage(app);
-const CC={'유영대':'#3b82f6','이현희':'#f472b6','유제하':'#34d399','유가율':'#fb923c','유가은':'#a78bfa'};
-const CL={'유영대':'#eff6ff','이현희':'#fdf2f8','유제하':'#ecfdf5','유가율':'#fff7ed','유가은':'#f5f3ff'};
+const CC={'유영대':'#3b82f6','이현희':'#f472b6','유제하':'#34d399','유가율':'#fb923c','유가은':'#a78bfa','공통':'#2d2520'};
+const CL={'유영대':'#eff6ff','이현희':'#fdf2f8','유제하':'#ecfdf5','유가율':'#fff7ed','유가은':'#f5f3ff','공통':'#e6e0d6'};
 
 let events=[],curMonth=new Date(),filters=[],editId=null;
 let selWho=[],sFilter='all',detailEv=null,searchSort='date-desc';
@@ -511,28 +546,92 @@ onSnapshot(q,snap=>{
   renderAll();document.getElementById('loadingOverlay').style.display='none';
 },err=>{document.getElementById('loadingOverlay').style.display='none';showToast('⚠️ 연결 실패');});
 
-function expand(evs){
-  const res=[],now=new Date();
-  const s=new Date(now.getFullYear(),now.getMonth()-3,1);
-  const e=new Date(now.getFullYear(),now.getMonth()+9,0);
-  evs.forEach(ev=>{
-    if(!ev.repeat||ev.repeat==='none'){res.push(ev);return;}
-    let d=new Date(ev.date+'T00:00:00'),cnt=0;
-    while(d<=e&&cnt<500){
-      if(d>=s) res.push({...ev,date:d.toISOString().slice(0,10),_v:true,_oid:ev.id});
-      cnt++;
-      if(ev.repeat==='daily') d.setDate(d.getDate()+1);
-      else if(ev.repeat==='weekly') d.setDate(d.getDate()+7);
-      else if(ev.repeat==='monthly') d.setMonth(d.getMonth()+1);
-      else if(ev.repeat==='yearly') d.setFullYear(d.getFullYear()+1);
-      else break;
+// ── 음력 ──
+// 2020~2049년 음력표. [설날의 양력 MMDD, 윤달(0=없음), 달 길이(13비트, 앞에서부터 1=30일 0=29일)]
+// 윤달은 같은 숫자의 달 바로 뒤에 온다. 한국천문연구원 자료를 쓰는 korean-lunar-calendar(MIT)에서 뽑고,
+// 브라우저 내장 단기력과 2020~2049년 전체 날짜를 비교해 모두 같은 것을 확인했다.
+// 브라우저 내장 기능은 휴대폰마다 없을 수 있어서 쓰지 않는다. 2050년부터 쓰려면 표를 늘려야 한다.
+const LUNAR_START=2020;
+const LUNAR=[[125,4,5781],[212,0,3412],[201,0,5546],[122,2,2741],[210,0,2412],[129,6,5294],[217,0,5294],[207,0,2638],[127,5,3366],[213,0,6950],
+  [203,0,2900],[123,3,5482],[211,0,4826],[131,11,2397],[219,0,2396],[208,0,5274],[128,6,6733],[215,0,6730],[204,0,6820],[124,5,6996],
+  [212,0,5844],[201,0,4826],[122,2,2395],[210,0,2358],[130,7,5271],[217,0,5270],[206,0,5706],[126,5,5797],[214,0,3496],[202,0,5556]];
+// 그 해 음력 달 목록: [{m:달, leap:윤달인지, start:1일의 양력(UTC ms), len:길이}]
+function lunarMonths(y){
+  const row=LUNAR[y-LUNAR_START];if(!row) return [];
+  const [nyd,leap,bits]=row;
+  let t=Date.UTC(y,Math.floor(nyd/100)-1,nyd%100);
+  const list=[];
+  for(let i=0,m=1,isLeap=false;i<(leap?13:12);i++){
+    const len=(bits>>(12-i))&1?30:29;
+    list.push({m,leap:isLeap,start:t,len});
+    t+=len*DAY_MS;
+    if(m===leap&&!isLeap) isLeap=true; else{isLeap=false;m++;}
+  }
+  return list;
+}
+const DAY_MS=86400000;
+const msToDs=t=>new Date(t).toISOString().slice(0,10);
+const dsToMs=ds=>Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10));
+// 양력 날짜 → {y,m,d,leap}. 표 범위 밖이면 null
+function solarToLunar(ds){
+  const t=dsToMs(ds),yr=+ds.slice(0,4);
+  for(const y of [yr,yr-1]) for(const mo of lunarMonths(y)){
+    const d=Math.round((t-mo.start)/DAY_MS)+1;
+    if(d>=1&&d<=mo.len) return {y,m:mo.m,d,leap:mo.leap};
+  }
+  return null;
+}
+// 음력 y년 m월 d일(평달) → 양력 날짜. 그 해 그 달이 29일까지면 30일은 29일로 당긴다
+function lunarToSolar(y,m,d){
+  const mo=lunarMonths(y).find(x=>x.m===m&&!x.leap);
+  return mo?msToDs(mo.start+(Math.min(d,mo.len)-1)*DAY_MS):null;
+}
+
+// ── 매년 반복 ──
+// yearly:true 인 일정은 문서 하나로 매년 보인다. date = 처음 시작한 날(양력).
+// 예전 repeat 필드는 쓰지 않는다. 아직 새 버전을 안 받은 휴대폰에서도 date 날짜에는 제대로 보이게 하려는 것.
+function yearlyDates(ev,from,to){
+  const res=[];
+  for(let y=+from.slice(0,4)-1;y<=+to.slice(0,4);y++){
+    let ds;
+    if(ev.cal==='lunar') ds=lunarToSolar(y,ev.lunarM,ev.lunarD);
+    else{
+      const md=ev.date.slice(5);
+      ds=(md==='02-29'&&new Date(y,2,0).getDate()===28)?`${y}-02-28`:`${y}-${md}`;
     }
-  });
+    if(ds&&ds>=from&&ds<=to&&ds>=ev.date) res.push(ds);
+  }
   return res;
 }
+// from~to 사이에 보여줄 일정. 매년 일정은 그 기간의 날짜로 펼친다.
+function expand(evs,from,to){
+  return evs.flatMap(ev=>ev.yearly
+    ?yearlyDates(ev,from,to).map(ds=>({...ev,date:ds,_v:true,_oid:ev.id}))
+    :[ev]);
+}
+// 목록과 검색용. 매년 일정은 다가오는 날짜 하나만 보여준다.
+function expandNext(evs){
+  const today=getTodayKST(),y=+today.slice(0,4);
+  return evs.flatMap(ev=>{
+    if(!ev.yearly) return [ev];
+    const from=ev.date>today?ev.date:today;
+    const ds=yearlyDates(ev,from,`${Math.max(y,+from.slice(0,4))+2}-12-31`)[0]||ev.date;
+    return [{...ev,date:ds,_v:true,_oid:ev.id}];
+  });
+}
+const FAMILY=['유영대','이현희','유제하','유가율','유가은'];
+// 화면에 보여줄 구성원. 공통 일정은 5명 대신 '공통' 하나로 보여준다.
+function whoOf(ev){return ev.common?['공통']:(Array.isArray(ev.who)?ev.who:[ev.who]);}
+function whoName(w){return w==='공통'?w:w.slice(1);}
+function yearlyLabel(ev){return ev.yearly?(ev.cal==='lunar'?`매년 음력 ${ev.lunarM}월 ${ev.lunarD}일`:'매년'):(ev.cal==='lunar'?`음력 ${ev.lunarM}월 ${ev.lunarD}일`:'');}
+function yearlyTag(ev){const t=yearlyLabel(ev);return t?`<span class="yr-tag">${t}</span>`:'';}
+// 공통 일정을 앞에, 그다음 시간순
+function byTime(a,b){return (b.common?1:0)-(a.common?1:0)||(a.time||'').localeCompare(b.time||'');}
+// 공통 일정은 5명 모두의 일정이므로 사람 버튼을 눌러도 같이 보인다
+function matchWho(ev,f){return f==='공통'?!!ev.common:(!!ev.common||(Array.isArray(ev.who)?ev.who:[ev.who]).includes(f));}
 function applyFilter(evs){
   if(!filters.length) return evs;
-  return evs.filter(ev=>{const w=Array.isArray(ev.who)?ev.who:[ev.who];return filters.some(f=>w.includes(f));});
+  return evs.filter(ev=>filters.some(f=>matchWho(ev,f)));
 }
 function renderAll(){renderToday();renderCal();renderList();doSearch();renderPhotoTab();}
 
@@ -541,7 +640,7 @@ function renderToday(){
   const ts=getTodayKST();
   const d=new Date(Date.now()+9*60*60*1000);
   document.getElementById('todayBadge').textContent=`${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`;
-  const evs=applyFilter(expand(events)).filter(ev=>ev.date===ts).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const evs=applyFilter(expand(events,ts,ts)).filter(ev=>ev.date===ts).sort(byTime);
   const el=document.getElementById('todayEvs');
   if(!evs.length){el.innerHTML='<div class="today-empty">오늘 일정 없음 🎉</div>';return;}
   el.innerHTML=evs.map(ev=>evCardHtml(ev,false,true)).join('');
@@ -559,7 +658,7 @@ function thumbHtml(ev,id){
 }
 
 function evCardHtml(ev,showDate=false,canCopy=false){
-  const who=Array.isArray(ev.who)?ev.who:[ev.who];
+  const who=whoOf(ev);
   const color=CC[who[0]]||'#888';
   const id=ev._v?ev._oid:ev.id;
   const attr=canCopy?`data-id="${id}" data-date="${ev.date}"`:'';
@@ -570,7 +669,7 @@ function evCardHtml(ev,showDate=false,canCopy=false){
       <div class="ev-title">${ev.title}</div>
       <div class="ev-meta">
         ${ev.time&&!showDate?`<span class="ev-time">⏰ ${ev.time}</span>`:''}
-        ${who.map(w=>`<span class="who-tag" style="background:${CL[w]||'#eee'};color:${CC[w]||'#333'}">${w.slice(1)}</span>`).join('')}
+        ${who.map(w=>`<span class="who-tag" style="background:${CL[w]||'#eee'};color:${CC[w]||'#333'}">${whoName(w)}</span>`).join('')}${yearlyTag(ev)}
       </div>
       ${ev.body?`<div class="ev-body">📝 ${ev.body}</div>`:''}
       ${showDate?`<div class="ev-date-lbl">📅 ${ev.date}${ev.time?' · '+ev.time:''}</div>`:''}
@@ -584,7 +683,7 @@ function renderCal(){
   const yr=curMonth.getFullYear(),mo=curMonth.getMonth();
   document.getElementById('monthLbl').textContent=`${yr}년 ${mo+1}월`;
   const today=getTodayKST();
-  const expanded=applyFilter(expand(events));
+  const expanded=applyFilter(expand(events,`${yr}-${String(mo+1).padStart(2,'0')}-01`,`${yr}-${String(mo+1).padStart(2,'0')}-31`));
   const holidays=holidayCache[yr]||{};
   const firstDow=new Date(yr,mo,1).getDay();
   const lastDate=new Date(yr,mo+1,0).getDate();
@@ -600,9 +699,9 @@ function renderCal(){
     if(dow===0) cls+=' sun'; if(dow===6) cls+=' sat';
     if(hName) cls+=' holiday-day';
     if(multiPasteMode&&multiPasteDates.has(ds)) cls+=' paste-selected';
-    const filtEvs=expanded.filter(ev=>ev.date===ds).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    const filtEvs=expanded.filter(ev=>ev.date===ds).sort(byTime);
     const chips=filtEvs.slice(0,2).map(ev=>{
-      const who=Array.isArray(ev.who)?ev.who:[ev.who];
+      const who=whoOf(ev);
       return `<div class="d-chip" style="background:${CL[who[0]]||'#eee'};color:${CC[who[0]]||'#888'}">${ev.time?ev.time.slice(0,5)+' ':''}${ev.title}</div>`;
     }).join('');
     const more=filtEvs.length>2?`<div class="d-more">+${filtEvs.length-2}</div>`:'';
@@ -662,9 +761,9 @@ function bindCardLongPress(container){
       longPressTimer=setTimeout(()=>{
         const ev=events.find(e=>e.id===id);if(!ev) return;
         navigator.vibrate&&navigator.vibrate(60);pendingCopyEv=ev;
-        const who=Array.isArray(ev.who)?ev.who:[ev.who];
+        const who=whoOf(ev);
         document.getElementById('copyPreview').style.borderLeftColor=CC[who[0]]||'#888';
-        document.getElementById('copyPreview').innerHTML=`<div style="font-weight:700;font-size:13px">${ev.title}</div><div style="font-size:11px;color:#9e9488;margin-top:3px">${ev.date}${ev.time?' · '+ev.time:''} · ${who.map(w=>w.slice(1)).join(', ')}</div>`;
+        document.getElementById('copyPreview').innerHTML=`<div style="font-weight:700;font-size:13px">${ev.title}</div><div style="font-size:11px;color:#9e9488;margin-top:3px">${ev.date}${ev.time?' · '+ev.time:''} · ${who.map(whoName).join(', ')}</div>`;
         openModal('copyConfirmModal');
       },600);
     },{passive:true});
@@ -677,14 +776,14 @@ window.confirmCopy=function(){copiedEvent=pendingCopyEv;pendingCopyEv=null;close
 window.pasteHere=async function(){closeModal('pasteOptModal');if(!copiedEvent||!pasteTargetDate) return;await doPaste([pasteTargetDate]);}
 window.startMultiPaste=function(){closeModal('pasteOptModal');multiPasteMode=true;multiPasteDates=new Set();if(pasteTargetDate) multiPasteDates.add(pasteTargetDate);document.getElementById('pasteBannerTxt').textContent=multiPasteDates.size>0?`📋 ${multiPasteDates.size}개 선택됨`:'📋 날짜를 탭해서 선택하세요';document.getElementById('pasteDoneBtn').style.display=multiPasteDates.size>0?'':'none';document.getElementById('pasteBanner').classList.add('show');renderCal();}
 window.completePaste=async function(){if(multiPasteDates.size===0){showToast('날짜를 선택해주세요');return;}await doPaste([...multiPasteDates]);}
-async function doPaste(dates){if(!copiedEvent) return;try{await Promise.all(dates.map(ds=>{const data={...copiedEvent,date:ds};delete data.id;delete data._v;delete data._oid;return addDoc(collection(db,"events"),data);}));showToast(`✅ ${dates.length}개 날짜에 추가됐어요!`);cancelCopy();}catch(e){showToast('⚠️ 붙여넣기 실패');}}
+async function doPaste(dates){if(!copiedEvent) return;try{await Promise.all(dates.map(ds=>{const data={...copiedEvent,date:ds,yearly:false,cal:'solar',lunarM:0,lunarD:0};delete data.id;delete data._v;delete data._oid;return addDoc(collection(db,"events"),data);}));showToast(`✅ ${dates.length}개 날짜에 추가됐어요!`);cancelCopy();}catch(e){showToast('⚠️ 붙여넣기 실패');}}
 window.cancelCopy=function(){copiedEvent=null;multiPasteMode=false;multiPasteDates=new Set();pasteTargetDate=null;document.getElementById('pasteBanner').classList.remove('show');renderCal();}
 
 window.openDayModal=function(ds){
   const d=new Date(ds+'T00:00:00');
   const dow=['일','월','화','수','목','금','토'][d.getDay()];
   document.getElementById('dayModalTitle').textContent=`📅 ${d.getMonth()+1}월 ${d.getDate()}일 (${dow})`;
-  const dayEvs=expand(events).filter(ev=>ev.date===ds).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const dayEvs=expand(events,ds,ds).filter(ev=>ev.date===ds).sort(byTime);
   const el=document.getElementById('dayModalEvs');
   el.innerHTML=dayEvs.length?dayEvs.map(ev=>evCardHtml(ev,false,true)).join(''):'<div class="day-modal-empty">이 날 일정이 없어요 😊</div>';
   document.getElementById('btnDayAdd').onclick=()=>{closeModal('dayModal');openAdd(ds);};
@@ -694,7 +793,7 @@ window.openDayModal=function(ds){
 // 목록
 function renderList(){
   const today=getTodayKST();
-  const allEvs=applyFilter(expand(events));
+  const allEvs=applyFilter(expandNext(events));
 
   // 다가오는 일정 (오늘 포함, 날짜 오름차순)
   const upcoming=allEvs.filter(ev=>ev.date>=today).sort((a,b)=>{
@@ -762,7 +861,7 @@ function renderList(){
 function makeListCard(ev,extraStyle=''){
   const id=ev._v?ev._oid:ev.id;
   const isSelected=selectedIds.has(id);
-  const who=Array.isArray(ev.who)?ev.who:[ev.who];
+  const who=whoOf(ev);
   const color=CC[who[0]]||'#888';
   const selectStyle=isSelected?'outline:2px solid #ef4444;background:#fff5f5;':'';
   const photoHtml=multiSelectMode?'':thumbHtml(ev,id);
@@ -771,7 +870,7 @@ function makeListCard(ev,extraStyle=''){
     ${multiSelectMode?`<div style="width:20px;height:20px;border-radius:50%;border:2px solid ${isSelected?'#ef4444':'#ccc'};background:${isSelected?'#ef4444':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;color:#fff">${isSelected?'✓':''}</div>`:`<div class="ev-dot" style="background:${color}"></div>`}
     <div class="ev-info">
       <div class="ev-title">${ev.title}</div>
-      <div class="ev-meta">${ev.time?`<span class="ev-time">⏰ ${ev.time}</span>`:''}${who.map(w=>`<span class="who-tag" style="background:${CL[w]||'#eee'};color:${CC[w]||'#333'}">${w.slice(1)}</span>`).join('')}</div>
+      <div class="ev-meta">${ev.time?`<span class="ev-time">⏰ ${ev.time}</span>`:''}${who.map(w=>`<span class="who-tag" style="background:${CL[w]||'#eee'};color:${CC[w]||'#333'}">${whoName(w)}</span>`).join('')}${yearlyTag(ev)}</div>
       ${ev.body?`<div class="ev-body">📝 ${ev.body}</div>`:''}
     </div>
     ${photoHtml}
@@ -781,7 +880,7 @@ function makeListCard(ev,extraStyle=''){
 window.enterMultiSelect=function(){multiSelectMode=true;selectedIds=new Set();document.getElementById('multiDeleteBar').style.display='flex';document.getElementById('multiDeleteCount').textContent='0개 선택됨';renderList();showToast('☑️ 삭제할 일정을 탭해서 선택하세요');}
 window.toggleSelect=function(id){if(selectedIds.has(id)) selectedIds.delete(id);else selectedIds.add(id);document.getElementById('multiDeleteCount').textContent=`${selectedIds.size}개 선택됨`;renderList();}
 window.cancelMultiSelect=function(){multiSelectMode=false;selectedIds=new Set();document.getElementById('multiDeleteBar').style.display='none';renderList();}
-window.deleteSelected=async function(){if(selectedIds.size===0){showToast('선택된 일정이 없어요');return;}if(!confirm(`${selectedIds.size}개 일정을 삭제할까요?`)) return;try{await Promise.all([...selectedIds].map(id=>deleteDoc(doc(db,"events",id))));showToast(`🗑️ ${selectedIds.size}개 삭제됐어요!`);cancelMultiSelect();}catch(e){showToast('⚠️ 삭제 실패');}}
+window.deleteSelected=async function(){if(selectedIds.size===0){showToast('선택된 일정이 없어요');return;}const yCnt=events.filter(ev=>ev.yearly&&selectedIds.has(ev.id)).length;if(!confirm(`${selectedIds.size}개 일정을 삭제할까요?${yCnt?`\n매년 일정 ${yCnt}개는 모든 해에서 사라져요.`:''}`)) return;try{await Promise.all([...selectedIds].map(id=>deleteDoc(doc(db,"events",id))));showToast(`🗑️ ${selectedIds.size}개 삭제됐어요!`);cancelMultiSelect();}catch(e){showToast('⚠️ 삭제 실패');}}
 function bindListLongPress(){
   document.querySelectorAll('#schedList .ev-card').forEach(card=>{
     card.addEventListener('touchstart',e=>{const id=card.dataset.id;if(!id) return;longPressTimer=setTimeout(()=>{navigator.vibrate&&navigator.vibrate(60);enterMultiSelect();toggleSelect(id);},600);},{passive:true});
@@ -795,8 +894,8 @@ window.doSearch=function(){
   const q=document.getElementById('searchInput').value.trim().toLowerCase();
   const el=document.getElementById('searchResults');
   if(!q&&sFilter==='all'){el.innerHTML='';return;}
-  let evs=expand(events);
-  if(sFilter!=='all') evs=evs.filter(ev=>{const w=Array.isArray(ev.who)?ev.who:[ev.who];return w.includes(sFilter);});
+  let evs=expandNext(events);
+  if(sFilter!=='all') evs=evs.filter(ev=>matchWho(ev,sFilter));
   if(q) evs=evs.filter(ev=>(ev.title||'').toLowerCase().includes(q)||(ev.body||'').toLowerCase().includes(q));
   const ORDER=['유영대','이현희','유제하','유가율','유가은'];
   if(searchSort==='date-desc') evs.sort((a,b)=>b.date.localeCompare(a.date));
@@ -862,8 +961,12 @@ function getPhotos(ev){
 // 사진 목록을 저장할 때 쓰는 값. 예전 photoUrl은 비워서 중복을 막는다.
 function photoFields(urls){return{photoUrls:urls,photoUrl:''};}
 // Storage에서 사진 파일들을 지운다 (실패해도 넘어간다)
-async function deletePhotoFiles(urls){
-  await Promise.all(urls.map(async u=>{try{await deleteObject(ref(storage,u));}catch(e){}}));
+// 복사한 일정들은 사진 파일 하나를 같이 쓴다. 다른 일정이 아직 쓰는 파일은 남겨둔다.
+// exceptIds = 방금 사진을 뗐거나 삭제한 일정 (이 일정이 쓰던 건 '사용 중'으로 치지 않는다)
+async function deletePhotoFiles(urls,exceptIds=[]){
+  const inUse=new Set(events.filter(ev=>!exceptIds.includes(ev.id)).flatMap(getPhotos));
+  const targets=[...new Set(urls)].filter(u=>!inUse.has(u));
+  await Promise.all(targets.map(async u=>{try{await deleteObject(ref(storage,u));}catch(e){}}));
 }
 
 function compressImage(file,maxSize=800,quality=0.65){
@@ -998,11 +1101,9 @@ window.cleanupOldPhotos=async function(){
   if(!oldCount){showToast('정리할 사진이 없어요');return;}
   if(!confirm(`1년 이상 된 사진 ${oldCount}장을 삭제할까요?\n일정은 유지되고 사진만 삭제돼요.`)) return;
   try{
-    await Promise.all(oldEvs.map(async ev=>{
-      const photos=getPhotos(ev);
-      await updateDoc(doc(db,"events",ev.id),photoFields([]));
-      await deletePhotoFiles(photos);
-    }));
+    const oldPhotos=oldEvs.flatMap(getPhotos);
+    await Promise.all(oldEvs.map(ev=>updateDoc(doc(db,"events",ev.id),photoFields([]))));
+    await deletePhotoFiles(oldPhotos,oldEvs.map(ev=>ev.id));
     showToast(`✅ ${oldCount}장 정리됐어요!`);
     renderPhotoTab();
   }catch(e){showToast('⚠️ 정리 실패');}
@@ -1070,7 +1171,7 @@ window.deleteEventPhoto=async function(){
     const ev=events.find(e=>e.id===currentPhotoEventId);
     const rest=getPhotos(ev).filter(u=>u!==target);
     await updateDoc(doc(db,"events",currentPhotoEventId),photoFields(rest));
-    await deletePhotoFiles([target]);
+    await deletePhotoFiles([target],[currentPhotoEventId]);
     showToast('🗑️ 사진 삭제됐어요');
     if(!rest.length){closePhotoViewer();return;}
     // 남은 사진으로 계속 보기
@@ -1090,7 +1191,10 @@ window.saveEvent=async function(){
   if(!date){showToast('날짜를 선택해주세요');return;}
   if(!selWho.length){showToast('구성원을 선택해주세요');return;}
   const timeVal=time&&/^\d{1,2}:\d{2}$/.test(time)?time:'';
-  const data={title,date,time:timeVal,body,who:selWho,repeat:'none'};
+  const common=selWho.includes('공통');
+  const lunar=calType==='lunar';
+  const data={title,date,time:timeVal,body,who:common?[...FAMILY]:selWho,repeat:'none',common,
+    yearly:isYearly,cal:calType,lunarM:lunar?+document.getElementById('f_lm').value:0,lunarD:lunar?+document.getElementById('f_ld').value:0};
   try{
     let savedId=editId;
     // 수정 중이라면, 빼기(✕)한 기존 사진이 무엇인지 미리 계산
@@ -1109,7 +1213,7 @@ window.saveEvent=async function(){
       }
       await updateDoc(doc(db,"events",savedId),photoFields(urls));
       // 문서를 먼저 고친 뒤에 실제 파일을 지운다 (중간에 끊겨도 깨진 링크가 남지 않게)
-      if(dropped.length) await deletePhotoFiles(dropped);
+      if(dropped.length) await deletePhotoFiles(dropped,[savedId]);
     }
     showToast(editId?'✅ 수정됐어요!':'✅ 저장됐어요!');
     resetEditPhotos();closeModal('editModal');
@@ -1122,23 +1226,24 @@ function resetEditPhotos(){
   document.getElementById('editPhotoInput').value='';
 }
 window.deleteEvent=async function(){
-  if(!editId||!confirm('이 일정을 삭제할까요?')) return;
+  const delEv=events.find(e=>e.id===editId);
+  if(!editId||!confirm(delEv?.yearly?'매년 반복되는 일정이에요.\n삭제하면 모든 해에서 사라져요. 삭제할까요?':'이 일정을 삭제할까요?')) return;
   try{
     const ev=events.find(e=>e.id===editId);
     const photos=getPhotos(ev);
     await deleteDoc(doc(db,"events",editId));
-    if(photos.length) await deletePhotoFiles(photos);
+    if(photos.length) await deletePhotoFiles(photos,[editId]);
     showToast('🗑️ 삭제됐어요');closeModal('editModal');
   }catch(e){showToast('⚠️ 삭제 실패');}
 }
 window.openDetail=function(id,dateStr){
   const ev=events.find(e=>e.id===id);if(!ev) return;
   detailEv={...ev,_viewDate:dateStr};
-  const who=Array.isArray(ev.who)?ev.who:[ev.who];
+  const who=whoOf(ev);
   document.getElementById('detailContent').innerHTML=`
     <div class="det-badges">${who.map(w=>`<span class="det-badge" style="background:${CL[w]||'#eee'};color:${CC[w]||'#333'}">${w}</span>`).join('')}</div>
     <div class="det-title">${ev.title}</div>
-    <div class="det-field"><div class="det-lbl">📅 날짜 · 시간</div><div class="det-val">${dateStr}${ev.time?' · '+ev.time:''}</div></div>
+    <div class="det-field"><div class="det-lbl">📅 날짜 · 시간</div><div class="det-val">${dateStr}${ev.time?' · '+ev.time:''}${yearlyLabel(ev)?` <span style="color:var(--muted)">(${yearlyLabel(ev)})</span>`:''}</div></div>
     ${ev.body?`<div class="det-field"><div class="det-lbl">📝 내용</div><div class="det-val" style="white-space:pre-wrap">${ev.body}</div></div>`:''}
     ${(()=>{const ps=getPhotos(ev);if(!ps.length) return '';
       return `<div class="det-field"><div class="det-lbl">📷 사진 ${ps.length>1?`(${ps.length}장)`:''}</div>
@@ -1157,22 +1262,79 @@ window.openAdd=function(dateStr,eid){
   document.getElementById('f_time').value='';document.getElementById('f_body').value='';
   document.querySelectorAll('.who-btn').forEach(b=>b.classList.remove('on'));
   document.getElementById('btnDel').style.display='none';document.getElementById('editModalTxt').textContent='일정 추가';
+  calType='solar';isYearly=false;
   if(eid){
     const ev=events.find(e=>e.id===eid);
     if(ev){
       document.getElementById('editModalTxt').textContent='일정 수정';
       document.getElementById('f_title').value=ev.title||'';document.getElementById('f_date').value=ev.date||'';
       document.getElementById('f_time').value=ev.time||'';document.getElementById('f_body').value=ev.body||'';
-      selWho=Array.isArray(ev.who)?[...ev.who]:[ev.who];
+      selWho=[...whoOf(ev)];
+      isYearly=!!ev.yearly;calType=ev.cal==='lunar'?'lunar':'solar';
+      if(calType==='lunar') fillLunar(ev.lunarM,ev.lunarD);
       selWho.forEach(w=>{const b=document.querySelector(`.who-btn[data-w="${w}"]`);if(b)b.classList.add('on');});
       document.getElementById('btnDel').style.display='block';
       editKeptUrls=getPhotos(ev);
     }
   }
+  renderRepeat();
   renderEditPhotos();
   openModal('editModal');
 }
-window.toggleWho=function(btn){const w=btn.dataset.w;if(btn.classList.contains('on')){btn.classList.remove('on');selWho=selWho.filter(x=>x!==w);}else{btn.classList.add('on');selWho.push(w);}}
+// ── 양력/음력/매년 입력 ──
+let calType='solar',isYearly=false;
+function fillLunar(m,d){
+  const opt=(n,u,sel)=>Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===sel?' selected':''}>${i+1}${u}</option>`).join('');
+  document.getElementById('f_lm').innerHTML=opt(12,'월',m);
+  document.getElementById('f_ld').innerHTML=opt(30,'일',d);
+}
+function renderRepeat(){
+  document.getElementById('btnSolar').classList.toggle('on',calType==='solar');
+  document.getElementById('btnLunar').classList.toggle('on',calType==='lunar');
+  document.getElementById('btnYearly').classList.toggle('on',isYearly);
+  document.getElementById('lunarRow').style.display=calType==='lunar'?'flex':'none';
+  const ds=document.getElementById('f_date').value;
+  let hint='';
+  if(ds&&(calType==='lunar'||isYearly)){
+    const ko=x=>`${+x.slice(0,4)}년 ${+x.slice(5,7)}월 ${+x.slice(8,10)}일`;
+    const ev={date:ds,cal:calType,lunarM:+document.getElementById('f_lm').value,lunarD:+document.getElementById('f_ld').value};
+    if(calType==='lunar') hint=`양력으로 ${ko(ds)}이에요.`;
+    if(isYearly){
+      const next=yearlyDates(ev,ds,`${+ds.slice(0,4)+2}-12-31`).find(x=>x>ds);
+      hint+=(hint?' ':'')+(next?`다음은 ${ko(next)}이에요.`:'매년 달력에 보여요.');
+    }
+  }
+  document.getElementById('repHint').textContent=hint;
+}
+window.toggleYearly=function(){isYearly=!isYearly;renderRepeat();}
+window.setCalType=function(t){
+  if(t==='lunar'){
+    const l=solarToLunar(document.getElementById('f_date').value||getTodayKST());
+    if(!l){showToast('음력은 2020~2049년만 쓸 수 있어요');return;}
+    fillLunar(l.m,l.d);
+    calType=t;
+    if(l.leap){onLunarChange();return;}   // 윤달에 고르면 같은 숫자의 평달로 맞춘다
+  }
+  calType=t;renderRepeat();
+}
+// 양력 날짜를 바꾸면 음력 칸도 따라간다
+window.onSolarDateChange=function(){if(calType==='lunar') setCalType('lunar');else renderRepeat();}
+// 음력 월/일을 바꾸면 양력 날짜를 찾아 넣는다. 새 일정은 다가오는 날, 수정은 원래 날짜와 같은 음력 해
+window.onLunarChange=function(){
+  const m=+document.getElementById('f_lm').value,d=+document.getElementById('f_ld').value;
+  const cur=document.getElementById('f_date').value,today=getTodayKST();
+  let ds=null;
+  if(editId){const l=solarToLunar(cur||today);if(l) ds=lunarToSolar(l.y,m,d);}
+  else{const y=+today.slice(0,4);ds=[y-1,y,y+1].map(v=>lunarToSolar(v,m,d)).find(x=>x&&x>=today);}
+  if(ds) document.getElementById('f_date').value=ds;
+  renderRepeat();
+}
+window.toggleWho=function(btn){const w=btn.dataset.w;
+  // '공통'과 사람은 같이 고를 수 없다 (공통 = 5명 모두)
+  if(!btn.classList.contains('on')){
+    document.querySelectorAll('.who-btn.on').forEach(b=>{if((b.dataset.w==='공통')!==(w==='공통')){b.classList.remove('on');selWho=selWho.filter(x=>x!==b.dataset.w);}});
+  }
+  if(btn.classList.contains('on')){btn.classList.remove('on');selWho=selWho.filter(x=>x!==w);}else{btn.classList.add('on');selWho.push(w);}}
 window.switchTab=function(tab,btn){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
   document.getElementById('calTab').style.display=tab==='cal'?'':'none';
