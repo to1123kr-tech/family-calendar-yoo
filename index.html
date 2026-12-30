@@ -254,7 +254,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <header class="app-header">
   <div class="header-row">
     <div class="app-title">🏠 가족 일정</div>
-    <span class="app-version">v5.8</span>
+    <span class="app-version">v5.9</span>
     <div class="header-actions">
       <button class="hdr-btn btn-refresh" onclick="location.reload()">🔄</button>
       <button class="hdr-btn btn-loc" onclick="window.open('https://family-tracker-yoo.web.app','_blank')">📍 위치</button>
@@ -627,8 +627,8 @@ function yearlyLabel(ev){return ev.yearly?(ev.cal==='lunar'?`매년 음력 ${ev.
 function yearlyTag(ev){const t=yearlyLabel(ev);return t?`<span class="yr-tag">${t}</span>`:'';}
 // 공통 일정을 앞에, 그다음 시간순
 function byTime(a,b){return (b.common?1:0)-(a.common?1:0)||(a.time||'').localeCompare(b.time||'');}
-// 공통 일정은 5명 모두의 일정이므로 사람 버튼을 눌러도 같이 보인다
-function matchWho(ev,f){return f==='공통'?!!ev.common:(!!ev.common||(Array.isArray(ev.who)?ev.who:[ev.who]).includes(f));}
+// 사람 버튼을 누르면 그 사람 일정만 보인다. 공통 일정은 "전체"와 "공통"에서만 보인다 (v5.9)
+function matchWho(ev,f){return whoOf(ev).includes(f);}
 function applyFilter(evs){
   if(!filters.length) return evs;
   return evs.filter(ev=>filters.some(f=>matchWho(ev,f)));
@@ -700,9 +700,10 @@ function renderCal(){
     if(hName) cls+=' holiday-day';
     if(multiPasteMode&&multiPasteDates.has(ds)) cls+=' paste-selected';
     const filtEvs=expanded.filter(ev=>ev.date===ds).sort(byTime);
+    // 칸이 좁아서 제목만 보여준다. 시간은 날짜를 누르면 나온다
     const chips=filtEvs.slice(0,2).map(ev=>{
       const who=whoOf(ev);
-      return `<div class="d-chip" style="background:${CL[who[0]]||'#eee'};color:${CC[who[0]]||'#888'}">${ev.time?ev.time.slice(0,5)+' ':''}${ev.title}</div>`;
+      return `<div class="d-chip" style="background:${CL[who[0]]||'#eee'};color:${CC[who[0]]||'#888'}">${ev.title}</div>`;
     }).join('');
     const more=filtEvs.length>2?`<div class="d-more">+${filtEvs.length-2}</div>`:'';
     const dnumStyle=(hName&&dow!==0&&dow!==6)?'style="color:#ef4444"':'';
